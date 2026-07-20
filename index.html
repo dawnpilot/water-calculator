@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>수도세 계산기</title>
+
+<style>
+body{
+    font-family:맑은고딕;
+    max-width:600px;
+    margin:30px auto;
+    padding:20px;
+}
+
+input{
+    width:120px;
+    padding:5px;
+    margin:5px;
+}
+
+button{
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+#result{
+    margin-top:20px;
+    border:1px solid #ddd;
+    padding:15px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>수도세 계산기</h2>
+
+<p>
+총 수도요금 :
+<input type="number" id="totalFee" value="310520">
+</p>
+
+<p>
+총 인원 :
+<input type="number" id="totalPeople" value="8">
+</p>
+
+<p>
+1층 인원 :
+<input type="number" id="people1" value="3">
+</p>
+
+<p>
+복지감면 :
+<input type="number" id="discount1" value="24600">
+</p>
+
+<button onclick="calculate()">계산하기</button>
+
+<div id="result"></div>
+
+<script>
+
+function round10(num){
+    return Math.round(num / 10) * 10;
+}
+
+function calculate(){
+
+    const totalFee =
+        Number(document.getElementById("totalFee").value);
+
+    const totalPeople =
+        Number(document.getElementById("totalPeople").value);
+
+    const people1 =
+        Number(document.getElementById("people1").value);
+
+    const discount1 =
+        Number(document.getElementById("discount1").value);
+
+    const perPerson =
+        totalFee / totalPeople;
+
+    const basicFee =
+        perPerson * people1;
+
+    const finalFee =
+        round10(basicFee - discount1);
+
+    document.getElementById("result").innerHTML =
+
+        "<h3>1층 계산결과</h3>" +
+
+        "1인당 금액 : " +
+        Math.round(perPerson).toLocaleString() +
+        "원<br><br>" +
+
+        "최종 수도세 : " +
+        finalFee.toLocaleString() +
+        "원";
+}
+
+</script>
+
+</body>
+</html>
